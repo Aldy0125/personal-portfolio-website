@@ -1,59 +1,39 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
-import { Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
+import { profile, siteURL, basePath } from '@/lib/profile'
 import './globals.css'
 
-const spaceGrotesk = Space_Grotesk({ 
-  variable: '--font-geist-sans', 
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700']
+const sans = localFont({
+  src: [
+    {path:'./fonts/DMSans_400Regular.ttf',weight:'400'},
+    {path:'./fonts/DMSans_700Bold.ttf',weight:'700'},
+  ],
+  display: 'swap',
 })
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-})
-
+const title = profile.name + ' | Computer Networks, Backend Engineering & IoT'
+const description = 'Electrical Engineering student at Institut Teknologi Del and former Backend AI Engineering Intern at FlyRank AI. Explore my networking projects, IoT prototypes, and writing.'
+const image = new URL('portfolio/social.jpg',siteURL).href
 export const metadata: Metadata = {
-  title: 'Aldy Putra Manurung | IoT & Embedded System Enthusiast',
-  description: 'Portofolio Aldy Putra Manurung - Mahasiswa Teknik Elektro Institut Teknologi Del. Fokus pada IoT, Embedded System, Robotika, dan AI Dashboard.',
-  generator: 'v0.app',
-  keywords: ['IoT', 'Embedded System', 'Robotika', 'Arduino', 'ESP32', 'RFID', 'AI Dashboard', 'Teknik Elektro'],
-  authors: [{ name: 'Aldy Putra Manurung' }],
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
+  metadataBase: new URL(siteURL), title, description,
+  authors: [{name:profile.name}], alternates:{canonical:siteURL},
+  icons: {icon:basePath+'/portfolio/mark.png'},
+  openGraph: {type:'profile',title,description,url:siteURL,images:[{url:image,width:1200,height:630,alt:profile.name}]},
+  twitter:{card:'summary_large_image',title,description,images:[image]},
+  robots: process.env.PRIVATE_PREVIEW === '1' ? {index:false,follow:false} : {index:true,follow:true},
 }
-
-export const viewport = {
-  themeColor: '#FFFFFF',
+const schema = {
+  '@context':'https://schema.org','@type':'ProfilePage',url:siteURL, name:title,
+  mainEntity:{'@type':'Person', name:profile.name, url:siteURL, image:new URL('images/aldy-manurung-cutout.png',siteURL).href,
+    affiliation:{'@type':'CollegeOrUniversity',name:'Institut Teknologi Del'},
+    knowsAbout:['Computer Networks','Network Automation','Backend Engineering','Internet of Things'],
+    sameAs:[profile.git,profile.linkedin,profile.medium]}
 }
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
-  return (
-    <html lang="id" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} bg-background`}>
-      <body className="font-sans antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
-      </body>
-    </html>
-  )
+export default function RootLayout({children}:{children:React.ReactNode}) {
+  return <html lang="en" className={sans.className} suppressHydrationWarning>
+    <head>
+      <script dangerouslySetInnerHTML={{__html:"try{if(localStorage.getItem('aldy-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}"}}/>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
+    </head>
+    <body>{children}</body>
+  </html>
 }
