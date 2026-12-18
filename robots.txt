@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://aldy0125.github.io/personal-portfolio-website/sitemap.xml

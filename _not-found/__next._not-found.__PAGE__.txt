@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[76779,["/personal-portfolio-website/_next/static/chunks/0jdah9p5of~i~.js"],"OutletBoundary"]
+3:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"className":"wrap block","children":[["$","h1",null,{"children":["Page not found",["$","span",null,{"children":"."}]]}],["$","p",null,{"children":"This page may have moved."}],["$","a",null,{"className":"button primary","href":"/personal-portfolio-website/","children":"Back to portfolio"}]]}],null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"cPtJhIo4M4ZMXx_9dH2kq"}
+4:null

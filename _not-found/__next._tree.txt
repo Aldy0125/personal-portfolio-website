@@ -1,0 +1,2 @@
+:HL["/personal-portfolio-website/_next/static/chunks/14zgb5myf_~gb.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"cPtJhIo4M4ZMXx_9dH2kq"}
