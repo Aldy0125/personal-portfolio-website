@@ -2,6 +2,8 @@
 
 An English-language personal website for Aldy’s projects in computer networking, backend engineering and IoT. The site uses Next.js, TypeScript and a static export. Each article links directly to the original Indonesian publication on Medium.
 
+**Live portfolio:** [Aldy Putra Manurung](https://aldy0125.github.io/personal-portfolio-website/)
+
 ## Local development
 
 Use Node.js 22 or 24 with pnpm. From the repository root:
